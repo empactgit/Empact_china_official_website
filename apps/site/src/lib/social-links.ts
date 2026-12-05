@@ -17,9 +17,9 @@ export const socialLinks = {
   },
   wechatChina: {
     platform: "微信公众号",
-    name: "Empact中国",
+    name: "empact 上海",
     dialogId: "wechat-china",
-    qrCode: null,
+    qrCode: "/brand/empact-shanghai-wechat-qr.jpg",
   },
   linkedin: {
     platform: "LinkedIn",

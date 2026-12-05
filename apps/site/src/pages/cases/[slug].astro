@@ -15,11 +15,6 @@ const directoryUrl = parent
   : entry.segment
     ? `/${entry.segment}/`
     : "/";
-const publishedAt = entry.publishedAt;
-const publishedLabel =
-  publishedAt && Number.isFinite(Date.parse(publishedAt))
-    ? new Date(publishedAt).toISOString().slice(0, 10)
-    : undefined;
 const coverage = entries.filter(
   (item) => item.kind === "coverage" && item.parentId === entry.id,
 );
@@ -50,13 +45,6 @@ const relatedCases = [
     <h1>{entry.title}</h1>
     <p class="page-summary">{entry.summary}</p>
     <CaseMetadata entry={entry} />
-    {publishedLabel && (
-      <div class="detail-meta">
-        <span>
-          发布于 <time datetime={publishedAt ?? ""}>{publishedLabel}</time>
-        </span>
-      </div>
-    )}
   </section>
   <section class="content-wrap">
     <article class="article-body">

@@ -262,6 +262,7 @@ test("youth directory has six workbook categories and linked and hosted cases", 
   );
   await page.locator("#singapore-social-innovation-camp-2026").click();
   await expect(page.locator("h1")).toContainText("新加坡研学营");
+  await expect(page.locator(".page-hero")).not.toContainText("发布于");
   await expect(page.locator(".prose")).toContainText("厨尊");
   for (const path of [
     "/cases/singapore-social-innovation-camp/",
@@ -519,7 +520,7 @@ test("footer is compact and uses the transparent white logo", async ({
     );
   }
 
-  for (const name of ["Empact AI 社创营", "Empact中国"]) {
+  for (const name of ["Empact AI 社创营", "empact 上海"]) {
     const trigger = footer.getByRole("button", {
       name: `微信公众号：${name}`,
       exact: true,
@@ -715,7 +716,7 @@ test("contact introduction shows the enquiries email and mail link", async ({
   );
 });
 
-test("WeChat QR dialogs show the supplied image or empty slot and restore focus", async ({
+test("WeChat QR dialogs show the supplied account images and restore focus", async ({
   page,
 }) => {
   await page.goto("/");
@@ -725,7 +726,7 @@ test("WeChat QR dialogs show the supplied image or empty slot and restore focus"
     exact: true,
   });
   const china = footer.getByRole("button", {
-    name: "微信公众号：Empact中国",
+    name: "微信公众号：empact 上海",
     exact: true,
   });
   const originalURL = page.url();
@@ -763,14 +764,22 @@ test("WeChat QR dialogs show the supplied image or empty slot and restore focus"
   await expect(youth).toBeFocused();
   await expect(page.locator("html")).not.toHaveClass(/wechat-dialog-open/);
   await china.click();
-  const placeholder = page.getByRole("dialog", {
-    name: "Empact中国",
+  const shanghaiDialog = page.getByRole("dialog", {
+    name: "empact 上海",
     exact: true,
   });
-  await expect(placeholder).toContainText("公众号二维码待更新");
-  await expect(placeholder.getByRole("img")).toHaveCount(0);
-  await placeholder.getByRole("button", { name: "关闭公众号二维码" }).click();
-  await expect(placeholder).not.toBeVisible();
+  const shanghaiQr = shanghaiDialog.getByRole("img", {
+    name: "empact 上海公众号关注二维码",
+  });
+  await expect(shanghaiQr).toHaveAttribute(
+    "src",
+    "/brand/empact-shanghai-wechat-qr.jpg",
+  );
+  await expect(shanghaiQr).toHaveJSProperty("naturalWidth", 430);
+  await shanghaiDialog
+    .getByRole("button", { name: "关闭公众号二维码" })
+    .click();
+  await expect(shanghaiDialog).not.toBeVisible();
   await expect(china).toBeFocused();
   await youth.click();
   await page.mouse.click(5, 5);
