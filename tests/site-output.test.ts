@@ -16,7 +16,7 @@ const exec = promisify(execFile);
 function assertWechatChannel(html: CheerioAPI, segment: string) {
   const youth = segment === "youth";
   const dialogId = youth ? "wechat-youth" : "wechat-china";
-  const name = youth ? "Empact AI 社创营" : "Empact中国";
+  const name = youth ? "Empact AI 社创营" : "empact 上海";
   const trigger = html(".content-channels button");
   assert.equal(trigger.length, 1);
   assert.equal(trigger.attr("type"), "button");
@@ -29,17 +29,14 @@ function assertWechatChannel(html: CheerioAPI, segment: string) {
   assert.equal(dialog.length, 1);
   assert.equal(dialog.attr("aria-labelledby"), `${dialogId}-title`);
   assert.equal(dialog.find("h2").text(), name);
-  if (youth) {
-    assert.equal(dialog.find("img").length, 1);
-    assert.equal(
-      dialog.find("img").attr("src"),
-      "/brand/empact-ai-wechat-qr.jpg",
-    );
-    assert.equal(dialog.find("img").attr("alt"), `${name}公众号关注二维码`);
-  } else {
-    assert.equal(dialog.find("img").length, 0);
-    assert.match(dialog.text(), /公众号二维码待更新/);
-  }
+  assert.equal(dialog.find("img").length, 1);
+  assert.equal(
+    dialog.find("img").attr("src"),
+    youth
+      ? "/brand/empact-ai-wechat-qr.jpg"
+      : "/brand/empact-shanghai-wechat-qr.jpg",
+  );
+  assert.equal(dialog.find("img").attr("alt"), `${name}公众号关注二维码`);
   assert.equal(html('a[href^="https://weixin.qq.com/r/mp/"]').length, 0);
 }
 
@@ -411,7 +408,10 @@ test(
       assert.match(caseArticle("main").text(), /案例行动与结果正文/);
       assert.match(caseArticle(".case-meta").text(), /2026年9月23日/);
       assert.match(caseArticle(".case-meta").text(), /地点：上海徐汇/);
-      assert.match(caseArticle(".page-hero").text(), /发布于.*2026-09-25/s);
+      assert.doesNotMatch(
+        caseArticle(".page-hero").text(),
+        /发布于|2026-09-25/,
+      );
       assert.equal(caseArticle(".article-source").length, 0);
       assert.doesNotMatch(caseArticle("main").text(), /原有来源/);
       assert.equal(

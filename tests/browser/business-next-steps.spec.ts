@@ -16,7 +16,7 @@ test("every business offers its social accounts and keeps consultation preselect
     await expect(channels.getByRole("link")).toHaveCount(1);
     await expect(channels.getByRole("button")).toHaveCount(1);
     const wechatName =
-      business.segment === "youth" ? "Empact AI 社创营" : "Empact中国";
+      business.segment === "youth" ? "Empact AI 社创营" : "empact 上海";
     const wechat = channels.getByRole("button", {
       name: `微信公众号：${wechatName}`,
       exact: true,
@@ -24,12 +24,12 @@ test("every business offers its social accounts and keeps consultation preselect
     await wechat.click();
     const dialog = page.getByRole("dialog", { name: wechatName, exact: true });
     await expect(dialog).toBeVisible();
-    if (business.segment === "youth")
-      await expect(dialog.getByRole("img")).toHaveAttribute(
-        "src",
-        "/brand/empact-ai-wechat-qr.jpg",
-      );
-    else await expect(dialog.getByRole("img")).toHaveCount(0);
+    await expect(dialog.getByRole("img")).toHaveAttribute(
+      "src",
+      business.segment === "youth"
+        ? "/brand/empact-ai-wechat-qr.jpg"
+        : "/brand/empact-shanghai-wechat-qr.jpg",
+    );
     await page.keyboard.press("Escape");
     await expect(wechat).toBeFocused();
     const youthAccount =
