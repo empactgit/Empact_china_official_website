@@ -18,11 +18,15 @@ After changes, check `tests/browser/motion.spec.ts` and `tests/browser/home-gall
 
 ## Business offerings, case studies, and the talent model
 
-The four group overview pages read published content. Business order is maintained within each group, with the talent model fixed first. Case studies are sorted by `publishedAt` in descending order. Event date, schedule description, and location are stored separately; do not treat the publication date as the event date. Links at the top and bottom of a case study return to its actual parent business, or to its business group if the parent is missing.
+The four group overview pages read published content. Business order is maintained within each group, with the talent model fixed first. Case studies are sorted by `publishedAt` in descending order. Event date, schedule description, and location are stored separately; do not treat the publication date as the event date. Links at the top and bottom of a case study return to its actual parent business, or to its business group if the parent is missing. The case detail header omits the publication date. Event dates or years supported by the source remain in the case body.
 
 The talent model is at `/youth/international-talent-model/`; the old `/youth/development-model/` redirects there. It is implemented in `components/YouthDevelopmentModel.astro` and the corresponding page. Preserve attribution to 开物 KAIWU, the original names of the six dimensions, the five traits, and the five-step development process. Do not claim an in-house model or verified outcomes. This fixed model neither accepts case studies nor supports CMS editing. Design structured fields separately if operational editing is needed.
 
 After changes, check `tests/site-output.test.ts`, `tests/browser/youth-model.spec.ts`, output links and metadata, and the absence of horizontal overflow from mobile to desktop.
+
+## Social links
+
+Business pages and the sitewide footer share the configuration in `apps/site/src/lib/social-links.ts`. The Chinese account's WeChat link opens the “empact 上海” QR code at `apps/site/public/brand/empact-shanghai-wechat-qr.jpg`. Youth business pages continue to use the Empact AI 社创营 QR code. Xiaohongshu entries link to external profiles. After changing these entries, check the QR dialogs on business pages and in the footer, and verify the Xiaohongshu destinations.
 
 ## About page
 

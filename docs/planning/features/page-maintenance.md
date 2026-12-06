@@ -18,11 +18,15 @@
 
 ## 业务、案例与人才模型
 
-四组总览读取发布内容；业务排序在组内维护，人才模型固定优先。案例按 `publishedAt` 倒序，活动日期、时间说明和地点单独存储，不能把发布时间当活动日期。案例顶部和文末回到实际父业务，缺少父业务时回到所属大类。
+四组总览读取发布内容；业务排序在组内维护，人才模型固定优先。案例按 `publishedAt` 倒序，活动日期、时间说明和地点单独存储，不能把发布时间当活动日期。案例顶部和文末回到实际父业务，缺少父业务时回到所属大类。案例详情页头不显示「发布于」日期，正文中有来源支持的活动日期或年份继续保留。
 
 人才模型入口为 `/youth/international-talent-model/`，旧 `/youth/development-model/` 跳转到它。实现位于 `components/YouthDevelopmentModel.astro` 与对应页面：保留开物 KAIWU 来源、六维原名、五项特质与五步成长过程，不宣称自研或已验证成效。固定模型不接案例，也不由 CMS 编辑；若需要运营编辑，另行设计结构化字段。
 
 改动后检查 `tests/site-output.test.ts`、`tests/browser/youth-model.spec.ts`、输出链接/元数据及手机至桌面无横向溢出。
+
+## 社交入口
+
+业务页的关注入口与全站页脚共享 `apps/site/src/lib/social-links.ts` 中的社交配置。中国账号的微信公众号入口打开「empact 上海」二维码，图片为 `apps/site/public/brand/empact-shanghai-wechat-qr.jpg`。青少年业务页继续使用 Empact AI 社创营二维码。小红书入口保留外部链接。改动后核对业务页和页脚的二维码弹窗，以及小红书的目标链接。
 
 ## 关于页
 
